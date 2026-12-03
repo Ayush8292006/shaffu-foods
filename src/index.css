@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    overflow-x: clip;
+    background-color: #FFF7E8;
+    color: #0F3D2E;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FFF7E8;
+    color: #0F3D2E;
+    position: relative;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+    font-variation-settings: "SOFT" 50, "opsz" 72;
+  }
+}
+
+/* Faint 3% paper grain texture overlay */
+.paper-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Fluid editorial typography helpers */
+.heading-hero {
+  font-size: clamp(2.15rem, 5.6vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+.heading-section {
+  font-size: clamp(1.85rem, 4.1vw, 3.35rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.heading-sub {
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Hide scrollbars cleanly on horizontal swipe carousels */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile horizontal scroll-snap carousel */
+.snap-carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  gap: 1rem;
+  padding-inline: 1rem;
+  scroll-padding-inline: 1rem;
+}
+
+.snap-carousel-item {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 640px) {
+  .snap-carousel-item {
+    flex: 0 0 62%;
+  }
+}
+
+/* Hover-only desktop effects */
+@media (hover: hover) and (pointer: fine) {
+  .pouch-hover-card:hover .pouch-tilt {
+    transform: translateY(-10px) rotate(-2.5deg) scale(1.04);
+  }
+  .pouch-hover-card:hover .pouch-steam {
+    opacity: 0.85;
+    transform: translateY(-6px);
+  }
+}
+
+/* Touch feedback */
+@media (hover: none) {
+  .tap-scale:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Marquee pause on hover */
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
