@@ -83,14 +83,19 @@ export default function ProductPage() {
                   />
                 </div>
               ) : (
-                <div className="w-full h-full flex items-center justify-center drop-shadow-[0_20px_28px_rgba(43,19,52,0.22)]">
+                <div className="w-full h-full flex items-center justify-center">
                   <SmartImage
                     src={gallery[activePhoto].img?.src}
                     fallback={gallery[activePhoto].img?.fallback}
                     alt={`Curriies4U ${product.name} ${product.packSize}`}
                     fit="contain"
-                    transparent={gallery[activePhoto].img?.transparent}
+                    transparent
                     wrapperClassName="w-full h-full max-w-[280px]"
+                    className={
+                      product.id === 'dal-tadka'
+                        ? 'rounded-xl shadow-pouch'
+                        : 'mix-blend-multiply drop-shadow-[0_14px_20px_rgba(15,61,46,0.2)]'
+                    }
                   />
                 </div>
               )}

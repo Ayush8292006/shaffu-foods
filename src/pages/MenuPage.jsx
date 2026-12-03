@@ -114,8 +114,13 @@ export default function MenuPage() {
                     fallback={quickViewProduct.image?.fallback}
                     alt={quickViewProduct.name}
                     fit="contain"
-                    transparent={quickViewProduct.image?.transparent}
+                    transparent
                     wrapperClassName="w-full h-full"
+                    className={
+                      quickViewProduct.id === 'dal-tadka'
+                        ? 'rounded-xl shadow-pouch'
+                        : 'mix-blend-multiply'
+                    }
                   />
                 </div>
 

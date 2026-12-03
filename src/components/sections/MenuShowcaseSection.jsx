@@ -25,7 +25,7 @@ export default function MenuShowcaseSection() {
     if (prefersReduced) return;
 
     const mm = gsap.matchMedia();
-    mm.add('(min-width: 1024px)', () => {
+    mm.add('(min-width: 1024px) and (min-height: 640px)', () => {
       const track = trackRef.current;
       const section = sectionRef.current;
       if (!track || !section) return;
@@ -37,8 +37,8 @@ export default function MenuShowcaseSection() {
         ease: 'none',
         scrollTrigger: {
           trigger: section,
-          start: 'top top+=96',
-          end: () => `+=${getScrollAmount() + 200}`,
+          start: 'top top+=92',
+          end: () => `+=${getScrollAmount() + 180}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.75,
@@ -66,12 +66,12 @@ export default function MenuShowcaseSection() {
   return (
     <div id="menu" className="relative bg-cream text-aubergine">
       {/* PART A: Pinned horizontal showcase of the 6 signature 300 g singles */}
-      <section ref={sectionRef} className="relative py-16 sm:py-20 overflow-hidden">
+      <section ref={sectionRef} className="relative py-8 sm:py-10 lg:py-8 overflow-hidden">
         <SpiceCornerArt position="top-right" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <p className="eyebrow-label text-tomato mb-2">The Menu • 6 Signature 300 g Pouches</p>
+            <p className="eyebrow-label text-tomato mb-1">The Menu • 6 Signature 300 g Pouches</p>
             <SplitHeading className="heading-section font-bold text-aubergine">
               Six Classics, <span className="italic font-medium text-tomato">Zero Shortcuts.</span>
             </SplitHeading>
@@ -87,10 +87,10 @@ export default function MenuShowcaseSection() {
 
         {/* Desktop Pinned Horizontal Track */}
         <div className="hidden lg:block pl-8 xl:pl-16">
-          <div ref={trackRef} className="flex gap-6 w-max pr-16">
+          <div ref={trackRef} className="flex gap-5 w-max pr-16">
             {SINGLE_PRODUCTS.map((product) => (
-              <div key={product.id} className="w-[340px] xl:w-[360px] shrink-0">
-                <ProductCard product={product} />
+              <div key={product.id} className="w-[310px] xl:w-[330px] shrink-0">
+                <ProductCard product={product} showcase />
               </div>
             ))}
           </div>
